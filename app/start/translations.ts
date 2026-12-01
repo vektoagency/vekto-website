@@ -9,7 +9,7 @@ export const startCopy = {
   bg: {
     meta: {
       eyebrow: "VEKTO",
-      stageEyebrow: "01 · БЕЗПЛАТЕН РАЗГОВОР",
+      stageEyebrow: "01 · ЗАПОЧНИ ТУК",
       steps: [
         { n: "01", label: "Попълваш", note: "60 секунди" },
         { n: "02", label: "Свързваме се с теб", note: "до 24 часа" },
@@ -172,7 +172,7 @@ export const startCopy = {
   en: {
     meta: {
       eyebrow: "VEKTO",
-      stageEyebrow: "01 · A FREE CALL",
+      stageEyebrow: "01 · START HERE",
       steps: [
         { n: "01", label: "You fill it in", note: "60 seconds" },
         { n: "02", label: "We get in touch", note: "within 24h" },
@@ -335,7 +335,7 @@ export const startCopy = {
   de: {
     meta: {
       eyebrow: "VEKTO",
-      stageEyebrow: "01 · KOSTENLOSES GESPRÄCH",
+      stageEyebrow: "01 · HIER STARTEN",
       steps: [
         { n: "01", label: "Sie füllen es aus", note: "60 Sekunden" },
         { n: "02", label: "Wir melden uns", note: "in 24 Std." },
