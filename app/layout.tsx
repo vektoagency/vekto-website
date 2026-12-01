@@ -52,9 +52,9 @@ export default async function RootLayout({
 }>) {
   // The layout reads no cookie or header, so every page can be served
   // straight from the CDN cache. The HTML is English (the default for
-  // every visitor); a German or Bulgarian pick from the language menu
-  // lives in the vekto-lang3 session cookie and LangProvider applies it
-  // in the browser. /hospitality is locked to English by its path.
+  // every visitor); a German or Bulgarian pick from the language menu, or
+  // proxy.ts for visitors in Bulgaria, sets the vekto-lang3 session cookie
+  // and LangProvider applies it in the browser. /hospitality is locked to English by its path.
   return (
     <html lang="en" className={`${geist.variable} h-full antialiased`}>
       <head>

@@ -46,14 +46,14 @@ const comicCyr = Balsamiq_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Describe your project — VEKTO",
+  title: "A free call about your ads — VEKTO",
   description:
-    "Creative, funnels and AI solutions, all in one place. Tell us about your business and a person replies within 24 hours.",
+    "A free 30-minute call about your brand and your ads. Fill in the form and a person gets in touch within 24 hours.",
   openGraph: {
     images: [OG_IMAGE],
-    title: "Describe your project — VEKTO",
+    title: "A free call about your ads — VEKTO",
     description:
-      "Creative, funnels and AI solutions, all in one place. Tell us about your business and a person replies within 24 hours.",
+      "A free 30-minute call about your brand and your ads. Fill in the form and a person gets in touch within 24 hours.",
   },
 };
 

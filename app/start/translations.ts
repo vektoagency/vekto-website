@@ -9,16 +9,16 @@ export const startCopy = {
   bg: {
     meta: {
       eyebrow: "VEKTO",
-      stageEyebrow: "01 · АНКЕТА ЗА 60 СЕКУНДИ",
+      stageEyebrow: "01 · БЕЗПЛАТЕН РАЗГОВОР",
       steps: [
         { n: "01", label: "Попълваш", note: "60 секунди" },
-        { n: "02", label: "Преглежда го човек", note: "не бот" },
-        { n: "03", label: "Получаваш оферта", note: "до 24 часа" },
+        { n: "02", label: "Свързваме се с теб", note: "до 24 часа" },
+        { n: "03", label: "Говорим за бранда ти", note: "30 минути" },
       ],
-      h1Top: "Не всеки бизнес расте.",
-      h1Pre: "Но с",
-      h1Hl: "посока",
-      h1Post: "всеки може.",
+      h1Top: "Безплатен разговор · 30 минути",
+      h1Pre: "Виж какво",
+      h1Hl: "спира",
+      h1Post: "рекламите ти.",
       sub: "Маркетинг агенция за бизнеса, който иска повече от пазара.",
       trustBadges: [
         "100+ доволни бизнеса",
@@ -34,8 +34,8 @@ export const startCopy = {
     },
     formSection: {
       eyebrow: "02 · АНКЕТАТА",
-      h2: "Получи оферта",
-      h2Highlight: "до 24 часа",
+      h2: "Запиши безплатен",
+      h2Highlight: "разговор",
       sub: "60 секунди да попълниш. 24 часа до отговор.",
       submitMicro: ["Отговор до 24 часа", "Партньор за растеж", "Напълно безплатно"],
     },
@@ -64,10 +64,10 @@ export const startCopy = {
       budgetMaxLabel: "10 000 €+",
     },
     cta: {
-      submit: "Получи оферта",
+      submit: "Искам разговор",
       submitting: "Изпраща се…",
       orBook: "Или ако предпочиташ — поговори с нас директно:",
-      bookCta: "Запази разговор",
+      bookCta: "Избери час сам",
       callCta: "Обади се",
     },
     cases: {
@@ -131,7 +131,7 @@ export const startCopy = {
         },
         {
           q: "Какво се случва веднага след като попълня?",
-          a: "Преглеждаме брифа ти лично (не AI чат-бот) до 24 часа. Получаваш персонална оферта по имейл — точни цени, какво включва и в какви срокове. От там решаваш сам.",
+          a: "До 24 часа се свързваме с теб лично (не AI чат-бот) и уговаряме 30-минутен разговор. На него гледаме бранда ти, рекламите и конкуренцията и ти казваме какви реклами да правиш. Ако решиш да продължим, офертата идва след това.",
         },
         {
           q: "Работите ли с бизнеси извън България?",
@@ -148,17 +148,17 @@ export const startCopy = {
       h2: "Растеж,",
       h2Highlight: "който се вижда.",
       sub: "Криейтиви, реклами, сайтове и стратегия. Всичко за големия резултат.",
-      scrollToForm: "Попълни анкетата →",
-      orBook: "Или резервирай разговор",
+      scrollToForm: "Запиши разговор →",
+      orBook: "Или избери час сам",
     },
     stickyMobile: {
       label: "Започни",
       cta: "Попълни анкетата →",
     },
     success: {
-      title: "Брифът е получен.",
-      body: "Благодарим, че отдели време. Преглеждаме всичко лично и пишем на имейла до 24 часа. Междувременно — можеш да резервираш 30-минутен разговор:",
-      bookCta: "Резервирай среща",
+      title: "Получихме го.",
+      body: "Ще се свържем с теб до 24 часа, за да уговорим разговора. Ако не искаш да чакаш, избери час сам:",
+      bookCta: "Избери час",
       backHome: "← Към сайта",
     },
     error: {
@@ -172,16 +172,16 @@ export const startCopy = {
   en: {
     meta: {
       eyebrow: "VEKTO",
-      stageEyebrow: "01 · A 60-SECOND BRIEF",
+      stageEyebrow: "01 · A FREE CALL",
       steps: [
         { n: "01", label: "You fill it in", note: "60 seconds" },
-        { n: "02", label: "A person reviews it", note: "not a bot" },
-        { n: "03", label: "You get a proposal", note: "within 24h" },
+        { n: "02", label: "We get in touch", note: "within 24h" },
+        { n: "03", label: "We talk about your brand", note: "30 minutes" },
       ],
-      h1Top: "Not every business grows.",
-      h1Pre: "The ones with",
-      h1Hl: "direction",
-      h1Post: "do.",
+      h1Top: "A free call · 30 minutes",
+      h1Pre: "See what's",
+      h1Hl: "holding back",
+      h1Post: "your ads.",
       sub: "A marketing agency for brands that want more from the market.",
       trustBadges: [
         "100+ happy brands",
@@ -197,8 +197,8 @@ export const startCopy = {
     },
     formSection: {
       eyebrow: "02 · THE BRIEF",
-      h2: "Get a proposal",
-      h2Highlight: "within 24h",
+      h2: "Book a free",
+      h2Highlight: "call",
       sub: "60 seconds to fill. 24 hours for a reply.",
       submitMicro: ["A reply within 24 hours", "Growth partner", "Free of charge"],
     },
@@ -227,10 +227,10 @@ export const startCopy = {
       budgetMaxLabel: "€10,000+",
     },
     cta: {
-      submit: "Get my proposal",
+      submit: "Request my call",
       submitting: "Sending…",
       orBook: "Or if you prefer — talk to us directly:",
-      bookCta: "Book a Call",
+      bookCta: "Pick a time",
       callCta: "Call now",
     },
     cases: {
@@ -294,7 +294,7 @@ export const startCopy = {
         },
         {
           q: "What happens right after I submit?",
-          a: "We review your brief personally (not an AI chat-bot) within 24 hours. You get a personalized proposal by email — exact prices, deliverables, timeline. You decide from there.",
+          a: "Within 24 hours a person (not an AI chat-bot) gets in touch to set up a 30-minute call. On it we look at your brand, your ads and your competitors and tell you which ads to make. If you decide to go ahead, the proposal comes after that.",
         },
         {
           q: "Do you work with businesses outside Bulgaria?",
@@ -311,17 +311,17 @@ export const startCopy = {
       h2: "Growth",
       h2Highlight: "you can see.",
       sub: "Creatives, ads, websites and strategy. Everything for real growth.",
-      scrollToForm: "Fill the survey →",
-      orBook: "Or book a call",
+      scrollToForm: "Request a call →",
+      orBook: "Or pick a time yourself",
     },
     stickyMobile: {
       label: "Start",
       cta: "Fill the brief →",
     },
     success: {
-      title: "Brief received.",
-      body: "Thanks for taking the time. We review everything personally and email you within 24 hours. Meanwhile — book a 30-minute call:",
-      bookCta: "Book a Meeting",
+      title: "Got it.",
+      body: "We'll get in touch within 24 hours to set up the call. If you'd rather not wait, pick a time yourself:",
+      bookCta: "Pick a time",
       backHome: "← Back to site",
     },
     error: {
@@ -335,16 +335,16 @@ export const startCopy = {
   de: {
     meta: {
       eyebrow: "VEKTO",
-      stageEyebrow: "01 · BRIEFING IN 60 SEKUNDEN",
+      stageEyebrow: "01 · KOSTENLOSES GESPRÄCH",
       steps: [
         { n: "01", label: "Sie füllen es aus", note: "60 Sekunden" },
-        { n: "02", label: "Ein Mensch prüft es", note: "kein Bot" },
-        { n: "03", label: "Sie erhalten ein Angebot", note: "in 24 Std." },
+        { n: "02", label: "Wir melden uns", note: "in 24 Std." },
+        { n: "03", label: "Wir sprechen über Ihre Marke", note: "30 Minuten" },
       ],
-      h1Top: "Nicht jedes Unternehmen wächst.",
-      h1Pre: "Die mit",
-      h1Hl: "Richtung",
-      h1Post: "schon.",
+      h1Top: "Kostenloses Gespräch · 30 Minuten",
+      h1Pre: "Was",
+      h1Hl: "bremst",
+      h1Post: "Ihre Anzeigen?",
       sub: "Eine Marketingagentur für Marken, die mehr vom Markt wollen.",
       trustBadges: [
         "100+ zufriedene Marken",
@@ -360,8 +360,8 @@ export const startCopy = {
     },
     formSection: {
       eyebrow: "02 · DAS BRIEFING",
-      h2: "Ihr Angebot",
-      h2Highlight: "in 24 Stunden",
+      h2: "Kostenloses",
+      h2Highlight: "Gespräch",
       sub: "60 Sekunden zum Ausfüllen. 24 Stunden bis zur Antwort.",
       submitMicro: ["Antwort innerhalb von 24 Stunden", "Wachstumspartner", "Kostenlos"],
     },
@@ -390,10 +390,10 @@ export const startCopy = {
       budgetMaxLabel: "10.000 €+",
     },
     cta: {
-      submit: "Angebot anfordern",
+      submit: "Gespräch anfragen",
       submitting: "Wird gesendet…",
       orBook: "Oder sprechen Sie direkt mit uns:",
-      bookCta: "Gespräch buchen",
+      bookCta: "Termin wählen",
       callCta: "Jetzt anrufen",
     },
     cases: {
@@ -457,7 +457,7 @@ export const startCopy = {
         },
         {
           q: "Was passiert direkt nach dem Absenden?",
-          a: "Wir prüfen Ihr Briefing persönlich (kein AI-Chatbot) innerhalb von 24 Stunden. Sie erhalten ein persönliches Angebot per E-Mail — genaue Preise, Leistungen, Zeitplan. Danach entscheiden Sie.",
+          a: "Innerhalb von 24 Stunden meldet sich ein Mensch (kein AI-Chatbot) und vereinbart ein 30-minütiges Gespräch. Darin sehen wir uns Ihre Marke, Ihre Anzeigen und Ihre Wettbewerber an und sagen Ihnen, welche Anzeigen Sie machen sollten. Wenn Sie weitermachen möchten, folgt danach das Angebot.",
         },
         {
           q: "Arbeiten Sie mit Unternehmen außerhalb Bulgariens?",
@@ -474,17 +474,17 @@ export const startCopy = {
       h2: "Wachstum,",
       h2Highlight: "das man sieht.",
       sub: "Creatives, Anzeigen, Websites und Strategie. Alles für echtes Wachstum.",
-      scrollToForm: "Briefing ausfüllen →",
-      orBook: "Oder Gespräch buchen",
+      scrollToForm: "Gespräch anfragen →",
+      orBook: "Oder selbst einen Termin wählen",
     },
     stickyMobile: {
       label: "Start",
       cta: "Briefing ausfüllen →",
     },
     success: {
-      title: "Briefing erhalten.",
-      body: "Danke für Ihre Zeit. Wir prüfen alles persönlich und melden uns innerhalb von 24 Stunden per E-Mail. In der Zwischenzeit können Sie ein 30-minütiges Gespräch buchen:",
-      bookCta: "Termin buchen",
+      title: "Angekommen.",
+      body: "Wir melden uns innerhalb von 24 Stunden, um das Gespräch zu vereinbaren. Wenn Sie nicht warten möchten, wählen Sie selbst einen Termin:",
+      bookCta: "Termin wählen",
       backHome: "← Zur Website",
     },
     error: {

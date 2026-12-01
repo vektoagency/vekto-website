@@ -33,9 +33,10 @@ function readCookie(): AnyLang | null {
 
 function writeCookie(lang: AnyLang) {
   if (typeof document === "undefined") return;
-  // A session cookie on purpose: every new visit opens in English, wherever
-  // the visitor is. A pick from the language menu holds only until the
-  // browser closes. (The old one-year vekto-lang2 cookie is ignored.)
+  // A session cookie on purpose: every new visit opens in English, except in
+  // Bulgaria, where proxy.ts sets this same cookie to "bg" from the visitor's
+  // country. A pick from the language menu holds only until the browser
+  // closes. (The old one-year vekto-lang2 cookie is ignored.)
   document.cookie = `${COOKIE_KEY}=${lang}; path=/; samesite=lax`;
 }
 
