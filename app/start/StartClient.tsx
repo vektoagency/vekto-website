@@ -287,7 +287,7 @@ export default function StartClient() {
               <div className="relative max-w-6xl mx-auto px-5 md:px-8 pt-8 md:pt-16 pb-12 md:pb-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
                 <div className="min-w-0 animate-[startFade_0.5s_ease-out_both]">
                   <p
-                    className="font-bold uppercase tracking-[0.35em] opacity-55 text-[10px] md:text-xs mb-5 md:mb-6"
+                    className="hidden md:block font-bold uppercase tracking-[0.35em] opacity-55 text-xs mb-6"
                     style={{ fontFamily: "var(--brutal-pixel)" }}
                   >
                     {t.meta.stageEyebrow}
