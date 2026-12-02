@@ -78,7 +78,7 @@ const WORK_COPY: Record<
     closeAria: "Vorschau schließen",
   },
   bg: {
-    tabs: { ai: "AI видеа", real: "Реални видеа", sites: "Сайтове", cases: "Казуси" },
+    tabs: { ai: "AI видеа", real: "Реални видеа", sites: "Сайтове", cases: "Резултати" },
     tabsAria: "Работа по вид",
     soon: "Очаквайте скоро.",
     bgWork: "Видеа на български",

@@ -57,7 +57,7 @@ export default function StartBelowFold({ lang, scrollToForm }: Props) {
     <>
       {/* ───────────── 03 · ROSTER + THE WORK — същите секции като началната
            страница (Явор, 17.10: „тук използвай секции от home page“), вместо
-           старите карти с казуси. ───────────── */}
+           старите карти с резултати. ───────────── */}
       <StageCast targetRef={castRef} t={home.stage4} />
       <StageCases targetRef={casesRef} t={home.stageCases} />
 
