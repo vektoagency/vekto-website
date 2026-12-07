@@ -37,7 +37,7 @@ export default function Contact() {
       startForm: "Опиши проекта си",
       startFormSuffix: "≈ 1 минута",
       callBtn: "Обади се",
-      perks: ["Предложение до 24ч", "Без обвързване"],
+      perks: ["Предложение до 24\u00A0ч", "Без обвързване"],
     },
     en: {
       eyebrow: "Get in Touch",

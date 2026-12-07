@@ -36,13 +36,13 @@ export default function ContactModal() {
   const [error, setError] = useState("");
   const t = useT({
     bg: {
-      eyebrow: "Прати съобщение · отговор до 24ч",
+      eyebrow: "Прати съобщение · отговор до 24\u00A0ч",
       title: "Разкажи ни за проекта си",
       close: "Затвори",
       name: "Име",
       namePh: "Иван Иванов",
       email: "Имейл",
-      emailPh: "ти@company.com",
+      emailPh: "ivan@biznes.bg",
       phone: "Телефон / WhatsApp",
       phonePh: "+359 ...",
       company: "Бизнес / уебсайт",
