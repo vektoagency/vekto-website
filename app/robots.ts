@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
           "/preview-cinematic", // the scroll-film variant, kept for rollback
           "/flashka",        // campaign landing page, carries its own noindex
           "/cv",             // partner presentation page — handed out, never searched for
+          "/d/",             // private demo pages, one per prospect — sent by link only
         ],
       },
     ],
