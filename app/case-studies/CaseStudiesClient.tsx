@@ -3,6 +3,7 @@
 import Link from "next/link";
 import AnimateIn from "../components/AnimateIn";
 import { useT, useLang } from "../i18n/LangProvider";
+import { NAMED_CASES } from "../work/cases";
 
 // Case study index page. Data structure is intentionally verbose
 // (hero image, metric block, service tags) so each entry translates
@@ -25,9 +26,34 @@ export type CaseStudy = {
   live?: boolean;
   /** Real destination when the case has a finished page of its own. */
   href?: string;
+  /** The logo is light and needs a dark band behind it. */
+  logoOnDark?: boolean;
 };
 
+// Named cases with real Ads Manager numbers (data in app/work/cases.ts).
+const NAMED: CaseStudy[] = NAMED_CASES.map((c) => ({
+  slug: c.slug,
+  brand: c.brand,
+  brandLogo: c.logo,
+  category: c.category.en,
+  headline: c.headline,
+  metric: {
+    value: c.stats[0].value.en,
+    label: {
+      bg: `заявки по ${c.stats[1].value.bg}`,
+      en: `leads at ${c.stats[1].value.en}`,
+      de: `Anfragen zu ${c.stats[1].value.de}`,
+    },
+  },
+  cover: c.logo,
+  services: ["Video", "Meta Ads", "Lead form"],
+  live: true,
+  href: `/work/${c.slug}`,
+  logoOnDark: true,
+}));
+
 export const CASE_STUDIES: CaseStudy[] = [
+  ...NAMED,
   {
     slug: "menscare",
     brand: "MEN'S CARE",

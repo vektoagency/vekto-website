@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { CaseStudy } from "../case-studies/CaseStudiesClient";
+import { CASE_STUDIES, type CaseStudy } from "../case-studies/CaseStudiesClient";
 import { useEffect, useRef, useState } from "react";
 import { getCalApi } from "@calcom/embed-react";
 import bunnyData from "../data/bunny-clips.json";
@@ -164,9 +164,9 @@ const SITES: { name: string; type: string; img: string; href?: string; tags: str
   },
 ];
 
-// Case studies shown on this page. Empty for now, by the owner's call;
-// fill with entries shaped like the case-studies page data.
-const CASES: CaseStudy[] = [];
+// Case studies shown on this page: the named cases with real Ads
+// Manager numbers (TimberHome, Raboti.EU, Ritello), each with its own page.
+const CASES: CaseStudy[] = CASE_STUDIES.filter((c) => c.logoOnDark && c.href);
 
 function WorkTabs({ clips, onExpand }: { clips: Clip[]; onExpand: (c: Clip) => void }) {
   const { lang } = useLang();
@@ -287,11 +287,11 @@ function WorkTabs({ clips, onExpand }: { clips: Clip[]; onExpand: (c: Clip) => v
             {CASES.map((cs) => (
               <Link
                 key={cs.slug}
-                href={`/case-studies#${cs.slug}`}
+                href={cs.href ?? `/case-studies#${cs.slug}`}
                 className="flex flex-col border-2 border-[#f4f4f4]/30 bg-[#141414] overflow-hidden text-[#f4f4f4] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 style={{ boxShadow: "6px 6px 0 0 #2a2a2a" }}
               >
-                <div className="h-24 md:h-28 flex items-center justify-center bg-white px-8 border-b-2 border-black">
+                <div className={`h-24 md:h-28 flex items-center justify-center px-8 border-b-2 ${cs.logoOnDark ? "bg-[#0d0d0d] border-[#f4f4f4]/20" : "bg-white border-black"}`}>
                   {cs.brandLogo ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img src={cs.brandLogo} alt={cs.brand} loading="lazy" className="max-h-12 md:max-h-14 max-w-[70%] object-contain" />

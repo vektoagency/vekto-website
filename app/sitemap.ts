@@ -17,6 +17,9 @@ const ROUTES: Array<{
   { path: "/case-studies",  changeFrequency: "monthly", priority: 0.8 },
   { path: "/brief",         changeFrequency: "monthly", priority: 0.6 },
   { path: "/work/menscare", changeFrequency: "yearly",  priority: 0.5 },
+  { path: "/work/timberhome", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/work/raboti", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/work/ritello", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy",       changeFrequency: "yearly",  priority: 0.2 },
   { path: "/terms",         changeFrequency: "yearly",  priority: 0.2 },
 ];
