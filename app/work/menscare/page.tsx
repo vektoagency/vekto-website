@@ -124,7 +124,7 @@ export default async function MensCarePage() {
       </section>
 
       {/* Stats */}
-      <section className="px-6 py-16 border-y border-[#1a1a1a]">
+      <section className="ground-steel px-6 py-16 border-y border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
           {t.stats.map((s) => (
             <div key={s.label} className="text-center">
@@ -170,7 +170,7 @@ export default async function MensCarePage() {
       </section>
 
       {/* CTA */}
-      <section className="px-6 py-24 text-center border-t border-[#1a1a1a]">
+      <section className="ground-hatch px-6 py-24 text-center border-t border-[#1a1a1a]">
         <p className="text-xs text-[#f4f4f4] uppercase tracking-widest mb-4">{t.ctaEyebrow}</p>
         <h2 className="text-4xl font-bold mb-6">{t.ctaH2[0]}<br /><span className="text-[#f4f4f4]">{t.ctaH2[1]}</span></h2>
         <Link

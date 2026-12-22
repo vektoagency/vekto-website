@@ -340,7 +340,7 @@ export default function HospitalityClient() {
       </section>
 
       {/* ============ 01 · THE WORK ============ */}
-      <section id="work" className="py-14 md:py-24" style={{ background: "#141414", borderTop: "1px solid rgba(244,244,244,0.14)", borderBottom: "1px solid rgba(244,244,244,0.14)" }}>
+      <section id="work" className="ground-grid py-14 md:py-24" style={{ borderTop: "1px solid rgba(244,244,244,0.14)", borderBottom: "1px solid rgba(244,244,244,0.14)" }}>
         <div className="px-6 md:px-14 max-w-[1400px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-10 md:mb-12">
             <div>
@@ -390,7 +390,7 @@ export default function HospitalityClient() {
       </section>
 
       {/* ============ 03 · CONTACT ============ */}
-      <section id="contact" className="relative overflow-hidden" style={{ background: "#141414", borderTop: "1px solid rgba(244,244,244,0.14)" }}>
+      <section id="contact" className="ground-steel relative overflow-hidden" style={{ borderTop: "1px solid rgba(244,244,244,0.14)" }}>
         <SectionPlate src="creatives" ground="#141414" opacity={0.42} />
         <div className="relative z-10 px-6 md:px-14 pt-14 md:pt-24 pb-10 md:pb-12 max-w-[1400px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-12 mb-10 md:mb-14">

@@ -797,3 +797,34 @@ html {
   0%, 100% { transform: translateY(0);   opacity: 0.65; }
   50%      { transform: translateY(-4px); opacity: 1;    }
 }
+
+/* Section grounds. Neighbouring sections used to share one flat near-black,
+   so the page read as a single slab. Each ground is a flat tone plus at
+   most one hard-edged texture (no glows, no soft gradients), so the
+   brutalist rule set holds while every section reads as its own plate.
+   Alternate them; never put the same ground on two sections in a row. */
+@layer components {
+  .ground-ink {
+    background-color: #0d0d0d;
+  }
+  .ground-graphite {
+    background-color: #161616;
+    background-image: radial-gradient(rgba(244, 244, 244, 0.085) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  .ground-grid {
+    background-color: #0f1011;
+    background-image:
+      linear-gradient(rgba(244, 244, 244, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 244, 244, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+  }
+  .ground-hatch {
+    background-color: #121212;
+    background-image: repeating-linear-gradient(-45deg, rgba(244, 244, 244, 0.035) 0 1px, transparent 1px 13px);
+  }
+  .ground-steel {
+    background-color: #12151a;
+  }
+}

@@ -1512,7 +1512,7 @@ function StageRooms({ targetRef, t }: { targetRef: React.RefObject<HTMLElement |
     <section
       id="stage-03"
       ref={targetRef}
-      className="relative h-[300vh] md:h-[400vh]" style={{ background: "#141414" }}
+      className="relative h-[300vh] md:h-[400vh] ground-ink"
     >
       <div className="sticky top-0 h-screen" style={{ overflowX: "clip" }}>
         {/* ROOM PLATES — room i is centred at p = i/3, so each plate peaks
@@ -1696,8 +1696,8 @@ export function StageCases({ targetRef, t }: { targetRef: React.RefObject<HTMLEl
     <section
       id="stage-04"
       ref={targetRef}
-      className=""
-      style={{ background: "#0d0d0d", color: "#f4f4f4", minHeight: "100vh" }}
+      className="ground-graphite"
+      style={{ color: "#f4f4f4", minHeight: "100vh" }}
     >
       <div className="px-6 md:px-14 py-20 md:py-28 max-w-[1400px] mx-auto">
         <div
@@ -1833,8 +1833,8 @@ export function StageCast({ targetRef, t }: { targetRef: React.RefObject<HTMLEle
     <section
       id="stage-02"
       ref={targetRef}
-      className=""
-      style={{ background: "#0d0d0d", color: "#f4f4f4", minHeight: "100vh" }}
+      className="ground-grid"
+      style={{ color: "#f4f4f4", minHeight: "100vh" }}
     >
       <div className="px-6 md:px-14 py-20 md:py-28 max-w-[1400px] mx-auto">
         <div
@@ -2016,7 +2016,7 @@ function StageQualify({ targetRef, t, openBook }: { targetRef: React.RefObject<H
     <section
       id="stage-05"
       ref={targetRef}
-      className="relative h-[190vh] md:h-[240vh]" style={{ background: "#141414", color: "#f4f4f4" }}
+      className="relative h-[190vh] md:h-[240vh] ground-steel" style={{ color: "#f4f4f4" }}
     >
       <style>{`
         @keyframes q-stamp {
@@ -2177,8 +2177,8 @@ function StageAsk({ targetRef, t, openBook }: { targetRef: React.RefObject<HTMLE
     <section
       id="stage-06"
       ref={targetRef}
-      className="relative"
-      style={{ background: "#0d0d0d", color: "#f4f4f4", minHeight: "100vh" }}
+      className="relative ground-hatch"
+      style={{ color: "#f4f4f4", minHeight: "100vh" }}
     >
       <div className="px-6 md:px-14 py-16 md:py-40 max-w-[1400px] mx-auto text-center relative">
         {/* A soft radial bloom used to sit behind this block and an 80px

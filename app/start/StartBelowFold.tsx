@@ -64,7 +64,7 @@ export default function StartBelowFold({ lang, scrollToForm }: Props) {
       {/* ───────────── 04 · WHAT YOU GET — the homepage's stamped pass,
            rendered statically here: the homepage earns its 190vh sticky
            scroll, a landing page should not spend it. ───────────── */}
-      <section className="relative overflow-hidden py-14 md:py-24" style={{ background: "#0d0d0d" }}>
+      <section className="relative overflow-hidden py-14 md:py-24 ground-steel">
         <SectionPlate src="ai" />
         <div data-animate-bf className="reveal-bf relative max-w-3xl mx-auto px-5 md:px-8">
           <div
@@ -127,8 +127,8 @@ export default function StartBelowFold({ lang, scrollToForm }: Props) {
 
       {/* ───────────── 05 · FAQ — naked hairline accordion ───────────── */}
       <section
-        className="py-14 md:py-24"
-        style={{ background: "#141414", borderTop: "1px solid rgba(244,244,244,0.14)" }}
+        className="py-14 md:py-24 ground-ink"
+        style={{ borderTop: "1px solid rgba(244,244,244,0.14)" }}
       >
         <div className="max-w-3xl mx-auto px-5 md:px-8">
           <div
@@ -164,8 +164,8 @@ export default function StartBelowFold({ lang, scrollToForm }: Props) {
 
       {/* ───────────── 06 · THE TALK — final ask ───────────── */}
       <section
-        className="relative overflow-hidden py-16 md:py-28"
-        style={{ background: "#0d0d0d", borderTop: "1px solid rgba(244,244,244,0.14)" }}
+        className="relative overflow-hidden py-16 md:py-28 ground-hatch"
+        style={{ borderTop: "1px solid rgba(244,244,244,0.14)" }}
       >
         <SectionPlate src="websites" />
         <div data-animate-bf className="reveal-bf relative max-w-4xl mx-auto px-5 md:px-8 text-center">

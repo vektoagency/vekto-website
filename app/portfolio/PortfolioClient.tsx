@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CASE_STUDIES, type CaseStudy } from "../case-studies/CaseStudiesClient";
+import { NAMED_CASES } from "../work/cases";
 import { useEffect, useRef, useState } from "react";
 import { getCalApi } from "@calcom/embed-react";
 import bunnyData from "../data/bunny-clips.json";
@@ -39,6 +39,9 @@ export type Clip = {
   // no-subtitles "atmospheric" version of vekto-showreel which is
   // duplicated by the subtitled 06b550bb agency reel in the portfolio.
   excludeFromPortfolio?: boolean;
+  // Real-shot clip kept in the data (homepage walls, /cv) but left out
+  // of the /portfolio grid, so one brand does not fill the real tab.
+  archived?: boolean;
   // Spoken / on-screen language. The site is English only, so Bulgarian
   // cuts stay in the data (hero, /hospitality) but out of the grid.
   language?: "en" | "bg";
@@ -52,15 +55,16 @@ export type Clip = {
   hospitality?: "hotel" | "property";
 };
 
-const clips = (bunnyData.clips as Clip[]).filter((c) => !c.excludeFromPortfolio);
+const clips = (bunnyData.clips as Clip[]).filter((c) => !c.excludeFromPortfolio && !c.archived);
 
 // Labels for the work tabs and the clip grid, per language.
 const WORK_COPY: Record<
   Lang,
-  { tabs: Record<WorkTabId, string>; tabsAria: string; soon: string; bgWork: string; bgWorkAria: string; close: string; closeAria: string }
+  { tabs: Record<WorkTabId, string>; open: string; tabsAria: string; soon: string; bgWork: string; bgWorkAria: string; close: string; closeAria: string }
 > = {
   en: {
     tabs: { ai: "AI videos", real: "Real videos", sites: "Websites", cases: "Case studies" },
+    open: "Read the case",
     tabsAria: "Work by type",
     soon: "Coming soon.",
     bgWork: "Bulgarian-language work",
@@ -70,6 +74,7 @@ const WORK_COPY: Record<
   },
   de: {
     tabs: { ai: "AI-Videos", real: "Echte Videos", sites: "Websites", cases: "Case Studies" },
+    open: "Zur Case Study",
     tabsAria: "Arbeiten nach Typ",
     soon: "Demnächst.",
     bgWork: "Videos auf Bulgarisch",
@@ -79,6 +84,7 @@ const WORK_COPY: Record<
   },
   bg: {
     tabs: { ai: "AI видеа", real: "Реални видеа", sites: "Сайтове", cases: "Резултати" },
+    open: "Виж казуса",
     tabsAria: "Работа по вид",
     soon: "Очаквайте скоро.",
     bgWork: "Видеа на български",
@@ -166,7 +172,7 @@ const SITES: { name: string; type: string; img: string; href?: string; tags: str
 
 // Case studies shown on this page: the named cases with real Ads
 // Manager numbers (TimberHome, Raboti.EU, Ritello), each with its own page.
-const CASES: CaseStudy[] = CASE_STUDIES.filter((c) => c.logoOnDark && c.href);
+const CASES = NAMED_CASES;
 
 function WorkTabs({ clips, onExpand }: { clips: Clip[]; onExpand: (c: Clip) => void }) {
   const { lang } = useLang();
@@ -287,28 +293,28 @@ function WorkTabs({ clips, onExpand }: { clips: Clip[]; onExpand: (c: Clip) => v
             {CASES.map((cs) => (
               <Link
                 key={cs.slug}
-                href={cs.href ?? `/case-studies#${cs.slug}`}
-                className="flex flex-col border-2 border-[#f4f4f4]/30 bg-[#141414] overflow-hidden text-[#f4f4f4] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                href={`/work/${cs.slug}`}
+                className="group flex flex-col border-2 border-[#f4f4f4]/30 bg-[#141414] overflow-hidden text-[#f4f4f4] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 style={{ boxShadow: "6px 6px 0 0 #2a2a2a" }}
               >
-                <div className={`h-24 md:h-28 flex items-center justify-center px-8 border-b-2 ${cs.logoOnDark ? "bg-[#0d0d0d] border-[#f4f4f4]/20" : "bg-white border-black"}`}>
-                  {cs.brandLogo ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img src={cs.brandLogo} alt={cs.brand} loading="lazy" className="max-h-12 md:max-h-14 max-w-[70%] object-contain" />
-                  ) : (
-                    <span className="font-black uppercase text-[#0d0d0d]">{cs.brand}</span>
-                  )}
+                <div className="h-24 md:h-28 flex items-center justify-center px-8 border-b-2 bg-[#0d0d0d] border-[#f4f4f4]/20">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={cs.logo} alt={cs.brand} className="max-h-12 md:max-h-14 max-w-[70%] object-contain" />
                 </div>
-                <div className="p-5 md:p-6 flex flex-col gap-3 flex-1">
-                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] opacity-60">
-                    {cs.brand} · {cs.category}
-                  </p>
-                  <h3 className="font-black text-[17px] md:text-[19px] leading-[1.2] text-balance">{cs.headline[lang]}</h3>
-                  <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-                    {cs.services.map((sv) => (
-                      <span key={sv} className={tag} style={tagStyle}>{sv}</span>
+                <div className="p-5 md:p-6 flex flex-col gap-4 flex-1">
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] opacity-60">{cs.category[lang]}</p>
+                  <div className="grid grid-cols-2 gap-4">
+                    {cs.stats.map((s, i) => (
+                      <div key={s.label.en} className={i === 1 ? "border-l-2 border-[#f4f4f4]/15 pl-4" : ""}>
+                        <div className="font-black text-[30px] md:text-[34px] leading-none tabular-nums tracking-[-0.02em] mb-1.5">{s.value[lang]}</div>
+                        <div className="font-mono text-[9px] md:text-[10px] font-bold uppercase tracking-[0.15em] text-[#f4f4f4]/55 leading-snug">{s.label[lang]}</div>
+                      </div>
                     ))}
                   </div>
+                  <h3 className="text-[15px] md:text-[16px] font-bold leading-snug text-[#cfcfcf] text-balance">{cs.headline[lang]}</h3>
+                  <span className="mt-auto pt-1 font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-[#f4f4f4]/60 group-hover:text-white transition-colors">
+                    {w.open} <span aria-hidden>→</span>
+                  </span>
                 </div>
               </Link>
             ))}
@@ -444,14 +450,17 @@ export default function PortfolioClient() {
         </Link>
       </div>
 
-      <section className="px-6 md:px-12 pt-6 md:pt-8 pb-16 max-w-[1240px] mx-auto">
-        {/* grid-flow-dense lets portrait tiles backfill the empty cells
-            that landscape (col-span-2) clips would otherwise leave when
-            they don't fit at the end of a row. */}
-        <WorkTabs clips={visible} onExpand={setExpanded} />
-      </section>
+      <div className="ground-grid">
+        <section className="px-6 md:px-12 pt-6 md:pt-8 pb-16 max-w-[1240px] mx-auto">
+          {/* grid-flow-dense lets portrait tiles backfill the empty cells
+              that landscape (col-span-2) clips would otherwise leave when
+              they don't fit at the end of a row. */}
+          <WorkTabs clips={visible} onExpand={setExpanded} />
+        </section>
+      </div>
 
-      <section className="relative px-6 md:px-10 pt-6 pb-20 max-w-[1100px] mx-auto text-center">
+      <div className="ground-steel border-t-2 border-[#f4f4f4]/15">
+      <section className="relative px-6 md:px-10 pt-16 md:pt-20 pb-20 max-w-[1100px] mx-auto text-center">
         <h2 className="text-4xl md:text-6xl font-black leading-[1.05] tracking-tight mb-5 text-[#f4f4f4] po-glow text-balance">
           {t.ctaH2Top}<br />
           <span className="text-[#f4f4f4]">{t.ctaH2Bottom}</span>
@@ -474,6 +483,7 @@ export default function PortfolioClient() {
           </Link>
         </div>
       </section>
+      </div>
 
       {expanded && <ClipLightbox clip={expanded} onClose={() => setExpanded(null)} />}
     </>

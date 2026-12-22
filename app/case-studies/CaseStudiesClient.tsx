@@ -37,14 +37,7 @@ const NAMED: CaseStudy[] = NAMED_CASES.map((c) => ({
   brandLogo: c.logo,
   category: c.category.en,
   headline: c.headline,
-  metric: {
-    value: c.stats[0].value.en,
-    label: {
-      bg: `заявки по ${c.stats[1].value.bg}`,
-      en: `leads at ${c.stats[1].value.en}`,
-      de: `Anfragen zu ${c.stats[1].value.de}`,
-    },
-  },
+  metric: { value: c.stats[0].value.en, label: c.stats[0].label },
   cover: c.logo,
   services: ["Video", "Meta Ads", "Lead form"],
   live: true,
@@ -281,7 +274,7 @@ export default function CaseStudiesClient() {
       </section>
 
       {/* ================= CASE STUDY GRID ================= */}
-      <section className="py-16 md:py-24 px-6 border-t border-[#1e1e1c]" style={{ background: "linear-gradient(to bottom, #080808, #0a0a0f)" }}>
+      <section className="ground-grid py-16 md:py-24 px-6 border-t border-[#1e1e1c]">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {CASE_STUDIES.map((cs, i) => (
@@ -294,7 +287,7 @@ export default function CaseStudiesClient() {
       </section>
 
       {/* ================= BOTTOM CTA ================= */}
-      <section className="py-20 md:py-28 px-6 border-t border-[#1e1e1c] relative" style={{ background: "#080808" }}>
+      <section className="ground-steel py-20 md:py-28 px-6 border-t border-[#1e1e1c] relative">
         <div
           aria-hidden
           className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#f4f4f4]/40 to-transparent"
