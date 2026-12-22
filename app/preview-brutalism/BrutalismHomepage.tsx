@@ -585,28 +585,30 @@ export default function BrutalismHomepage() {
   // /portfolio, so the nav carried a link pointing at another link in the
   // same nav. Three near-synonyms (Work / Portfolio / Case Studies) also
   // gave a visitor no way to tell them apart. Two distinct destinations
-  // remain — the reel and the written cases — plus the brief form.
+  // remain — the reel and the written cases. The form is the white CTA only:
+  // a "Brief" nav link pointed at /start as well, two buttons, one place.
   const NAV_LINKS =
     lang === "bg"
       ? [
           { label: "Портфолио", href: "/portfolio"    },
-          { label: "Анкета",    href: "/start"        },
+          { label: "Резултати", href: "/case-studies" },
         ]
       : lang === "de"
       ? [
           { label: "Portfolio",    href: "/portfolio"    },
-          { label: "Briefing",     href: "/start"        },
+          { label: "Case Studies", href: "/case-studies" },
         ]
       : [
           { label: "Portfolio",    href: "/portfolio"    },
-          { label: "Brief",        href: "/start"        },
+          { label: "Case studies", href: "/case-studies" },
         ];
 
   // One button, one action: every "ЗАПАЗИ РАЗГОВОР" opens the cal.com
   // calendar DIRECTLY; the header's "ОПИШИ ПРОЕКТА СИ" opens the lead-form
   // modal. The embed API loads lazily after mount so any data-cal-* button
   // works without the modal ever opening first.
-  const headerCtaLabel = lang === "bg" ? "Опиши проекта си" : lang === "de" ? "Projekt beschreiben" : "Describe your project";
+  // Same words as the /start headline it leads to ("Безплатен разговор · 30 минути").
+  const headerCtaLabel = lang === "bg" ? "Безплатен разговор" : lang === "de" ? "Kostenloses Gespräch" : "Book a free call";
   const [bookOpen, setBookOpen] = useState(false);
   const openBook = useCallback(() => {
     setBookOpen(true);
@@ -700,7 +702,7 @@ export default function BrutalismHomepage() {
       {/* ============= SINGLE-ROW HEADER =============
           Masthead + nav in one strip on dark bg:
             [LOGO] | [nav links] | [БГ|EN] [→ Резервирай разговор]
-          Nav links are md+ only. Below that the header used flex-wrap,
+          Nav links are lg+ only (at 768 the links + CTA overflowed the bar). Below that the header used flex-wrap,
           which stacked logo / four links / language / CTA into a
           three-row block that ate a third of a phone viewport. On mobile
           the header is now one non-wrapping row and the same
@@ -738,13 +740,13 @@ export default function BrutalismHomepage() {
           />
           <nav
             aria-label={lang === "bg" ? "Основна навигация" : lang === "de" ? "Hauptnavigation" : "Main navigation"}
-            className="hidden md:contents"
+            className="hidden lg:contents"
           >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="hidden md:inline text-sm font-bold uppercase tracking-[0.2em] opacity-95 hover:opacity-100 transition-opacity"
+                className="hidden lg:inline text-sm font-bold uppercase tracking-[0.2em] opacity-95 hover:opacity-100 transition-opacity"
                 style={{ color: "#f4f4f4", textShadow: "0 0 1px #0d0d0d, 0 0 3px rgba(13,13,13,0.9), 0 1px 6px rgba(13,13,13,0.55)" }}
               >
                 {link.label}
@@ -772,7 +774,7 @@ export default function BrutalismHomepage() {
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label={lang === "bg" ? "Меню" : lang === "de" ? "Menü" : "Menu"}
-            className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px] shrink-0"
+            className="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px] shrink-0"
             style={{ border: "1.5px solid rgba(244,244,244,0.75)" }}
           >
             <span className="block w-4 h-[2px]" style={{ background: "#f4f4f4" }} />
@@ -784,7 +786,7 @@ export default function BrutalismHomepage() {
 
       {/* ============= MOBILE MENU OVERLAY ============= */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[120] flex flex-col md:hidden" style={{ background: "rgba(13,13,13,0.97)" }}>
+        <div className="fixed inset-0 z-[120] flex flex-col lg:hidden" style={{ background: "rgba(13,13,13,0.97)" }}>
           <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid rgba(244,244,244,0.18)" }}>
             <span className="text-xs font-bold uppercase tracking-[0.35em] opacity-60" style={{ fontFamily: "var(--brutal-pixel)", color: "#f4f4f4" }}>
               VEKTO

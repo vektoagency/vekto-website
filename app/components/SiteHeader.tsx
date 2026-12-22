@@ -88,24 +88,27 @@ export default function SiteHeader({
     };
   }, []);
 
+  // Work and proof as links; the form only as the white CTA (a "Brief" link
+  // to /start used to sit next to it: two buttons, one place).
   const NAV_LINKS =
     lang === "bg"
       ? [
           { label: "Портфолио", href: "/portfolio" },
-          { label: "Анкета", href: "/start" },
+          { label: "Резултати", href: "/case-studies" },
         ]
       : lang === "de"
         ? [
             { label: "Portfolio", href: "/portfolio" },
-            { label: "Anfrage", href: "/start" },
+            { label: "Case Studies", href: "/case-studies" },
           ]
         : [
             { label: "Portfolio", href: "/portfolio" },
-            { label: "Brief", href: "/start" },
+            { label: "Case studies", href: "/case-studies" },
           ];
 
+  // Same words as the /start headline it leads to.
   const ctaLabel =
-    lang === "bg" ? "Опиши проекта си" : lang === "de" ? "Projekt beschreiben" : "Describe your project";
+    lang === "bg" ? "Безплатен разговор" : lang === "de" ? "Kostenloses Gespräch" : "Book a free call";
   const fontClasses = [
     pixelMono.variable,
     displayLat.variable,
@@ -149,13 +152,13 @@ export default function SiteHeader({
           />
           <nav
             aria-label={lang === "bg" ? "Основна навигация" : lang === "de" ? "Hauptnavigation" : "Main navigation"}
-            className="hidden md:contents"
+            className="hidden lg:contents"
           >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="hidden md:inline text-sm font-bold uppercase tracking-[0.2em] opacity-95 hover:opacity-100 transition-opacity"
+                className="hidden lg:inline text-sm font-bold uppercase tracking-[0.2em] opacity-95 hover:opacity-100 transition-opacity"
                 style={{
                   color: "#f4f4f4",
                   textShadow:
@@ -185,7 +188,7 @@ export default function SiteHeader({
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label={lang === "bg" ? "Меню" : lang === "de" ? "Menü" : "Menu"}
-            className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px] shrink-0"
+            className="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px] shrink-0"
             style={{ border: "1.5px solid rgba(244,244,244,0.75)" }}
           >
             <span className="block w-4 h-[2px]" style={{ background: "#f4f4f4" }} />
@@ -202,7 +205,7 @@ export default function SiteHeader({
       {/* ============= MOBILE MENU OVERLAY ============= */}
       {menuOpen && (
         <div
-          className={`fixed inset-0 z-[120] flex flex-col md:hidden ${fontClasses}`}
+          className={`fixed inset-0 z-[120] flex flex-col lg:hidden ${fontClasses}`}
           style={{ background: "rgba(13,13,13,0.97)", fontFamily: DISPLAY_STACK }}
         >
           <div
