@@ -52,7 +52,7 @@ export default function Footer() {
       exploreLinks: [
         { label: "Начало", href: "/" },
         { label: "Портфолио", href: "/portfolio" },
-        { label: "Резултати", href: "/case-studies" },
+        { label: "Кои сме ние", href: "/about" },
       ],
       contactH: "Свържи се",
       startProject: "Опиши проекта си",
@@ -70,7 +70,7 @@ export default function Footer() {
       exploreLinks: [
         { label: "Home", href: "/" },
         { label: "Portfolio", href: "/portfolio" },
-        { label: "Case Studies", href: "/case-studies" },
+        { label: "About", href: "/about" },
       ],
       contactH: "Get in touch",
       startProject: "Describe your project",
@@ -88,7 +88,7 @@ export default function Footer() {
       exploreLinks: [
         { label: "Startseite", href: "/" },
         { label: "Portfolio", href: "/portfolio" },
-        { label: "Case Studies", href: "/case-studies" },
+        { label: "Über uns", href: "/about" },
       ],
       contactH: "Kontakt",
       startProject: "Projekt beschreiben",

@@ -585,22 +585,23 @@ export default function BrutalismHomepage() {
   // /portfolio, so the nav carried a link pointing at another link in the
   // same nav. Three near-synonyms (Work / Portfolio / Case Studies) also
   // gave a visitor no way to tell them apart. Two distinct destinations
-  // remain — the reel and the written cases. The form is the white CTA only:
-  // a "Brief" nav link pointed at /start as well, two buttons, one place.
+  // remain — the reel (its tabs include the cases) and who we are. The form
+  // is the white CTA only: a "Brief" nav link pointed at /start as well, two
+  // buttons, one place.
   const NAV_LINKS =
     lang === "bg"
       ? [
           { label: "Портфолио", href: "/portfolio"    },
-          { label: "Резултати", href: "/case-studies" },
+          { label: "Кои сме ние", href: "/about" },
         ]
       : lang === "de"
       ? [
           { label: "Portfolio",    href: "/portfolio"    },
-          { label: "Case Studies", href: "/case-studies" },
+          { label: "Über uns", href: "/about" },
         ]
       : [
           { label: "Portfolio",    href: "/portfolio"    },
-          { label: "Case studies", href: "/case-studies" },
+          { label: "About", href: "/about" },
         ];
 
   // One button, one action: every "ЗАПАЗИ РАЗГОВОР" opens the cal.com

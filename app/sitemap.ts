@@ -13,6 +13,7 @@ const ROUTES: Array<{
   { path: "/",              changeFrequency: "weekly",  priority: 1.0 },
   { path: "/start",         changeFrequency: "monthly", priority: 0.9 },
   { path: "/portfolio",     changeFrequency: "weekly",  priority: 0.8 },
+  { path: "/about",         changeFrequency: "monthly", priority: 0.7 },
   { path: "/hospitality",   changeFrequency: "monthly", priority: 0.8 },
   { path: "/case-studies",  changeFrequency: "monthly", priority: 0.8 },
   { path: "/brief",         changeFrequency: "monthly", priority: 0.6 },

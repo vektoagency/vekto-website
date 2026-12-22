@@ -88,22 +88,23 @@ export default function SiteHeader({
     };
   }, []);
 
-  // Work and proof as links; the form only as the white CTA (a "Brief" link
-  // to /start used to sit next to it: two buttons, one place).
+  // The work and who makes it as links; the form only as the white CTA (a
+  // "Brief" link to /start used to sit next to it: two buttons, one place).
+  // Case studies left the bar: Portfolio already carries them as a tab.
   const NAV_LINKS =
     lang === "bg"
       ? [
           { label: "Портфолио", href: "/portfolio" },
-          { label: "Резултати", href: "/case-studies" },
+          { label: "Кои сме ние", href: "/about" },
         ]
       : lang === "de"
         ? [
             { label: "Portfolio", href: "/portfolio" },
-            { label: "Case Studies", href: "/case-studies" },
+            { label: "Über uns", href: "/about" },
           ]
         : [
             { label: "Portfolio", href: "/portfolio" },
-            { label: "Case studies", href: "/case-studies" },
+            { label: "About", href: "/about" },
           ];
 
   // Same words as the /start headline it leads to.
