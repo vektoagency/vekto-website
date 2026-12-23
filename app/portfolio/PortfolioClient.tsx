@@ -77,22 +77,10 @@ const WORK_COPY: Record<
   en: {
     tabs: { ai: "AI videos", real: "Real videos", sites: "Websites", cases: "Case studies" },
     intro: {
-      ai: {
-        title: "Ads without a shoot day",
-        text: "The product, the place and the presenter are made with AI, so we can try many versions of one ad without a camera or a crew.",
-      },
-      real: {
-        title: "People on camera",
-        text: "Real people, filmed with a camera: owners, creators, presenters. We write the script.",
-      },
-      sites: {
-        title: "Where the ads lead",
-        text: "Online stores and lead pages the ads send people to. The ad brings the visitor, the site turns them into an order.",
-      },
-      cases: {
-        title: "Numbers from the ad account",
-        text: "Real clients and what their ads brought in. Every case shows the Ads Manager screen.",
-      },
+      ai: { title: "No shoot day", text: "Ad videos made with AI, without a camera or crew." },
+      real: { title: "People on camera", text: "Owners and creators speaking a script we write." },
+      sites: { title: "Where the ads lead", text: "Online stores and lead pages we build." },
+      cases: { title: "Ads Manager numbers", text: "Real clients and what their ads brought in." },
     },
     open: "Read the case",
     tabsAria: "Work by type",
@@ -105,22 +93,10 @@ const WORK_COPY: Record<
   de: {
     tabs: { ai: "AI-Videos", real: "Echte Videos", sites: "Websites", cases: "Case Studies" },
     intro: {
-      ai: {
-        title: "Werbung ohne Drehtag",
-        text: "Produkt, Ort und Sprecher entstehen mit AI. So testen wir viele Versionen einer Anzeige ohne Kamera und Team.",
-      },
-      real: {
-        title: "Menschen vor der Kamera",
-        text: "Echte Menschen, mit der Kamera gedreht: Inhaber, Creator, Sprecher. Das Skript schreiben wir.",
-      },
-      sites: {
-        title: "Wohin die Anzeigen führen",
-        text: "Onlineshops und Anfrageseiten, auf die die Anzeigen führen. Die Anzeige bringt die Besucher, die Seite macht daraus Bestellungen.",
-      },
-      cases: {
-        title: "Zahlen aus dem Werbekonto",
-        text: "Echte Kunden und was ihre Anzeigen gebracht haben. Jeder Fall zeigt den Screen aus dem Ads Manager.",
-      },
+      ai: { title: "Ohne Drehtag", text: "Werbevideos mit AI gemacht, ohne Kamera und Team." },
+      real: { title: "Vor der Kamera", text: "Inhaber und Creator sprechen ein Skript von uns." },
+      sites: { title: "Wohin Anzeigen führen", text: "Onlineshops und Anfrageseiten, die wir bauen." },
+      cases: { title: "Echte Zahlen", text: "Was die Anzeigen unseren Kunden gebracht haben." },
     },
     open: "Zur Case Study",
     tabsAria: "Arbeiten nach Typ",
@@ -133,22 +109,10 @@ const WORK_COPY: Record<
   bg: {
     tabs: { ai: "AI видеа", real: "Реални видеа", sites: "Сайтове", cases: "Резултати" },
     intro: {
-      ai: {
-        title: "Реклами без снимачен ден",
-        text: "Продуктът, мястото и говорителят са направени с AI. Така пробваме много версии на една реклама без камера и екип.",
-      },
-      real: {
-        title: "Хора пред камерата",
-        text: "Истински хора, заснети с камера: собственици, креатори, говорители. Сценария пишем ние.",
-      },
-      sites: {
-        title: "Къде водят рекламите",
-        text: "Онлайн магазини и страници за заявки, към които водят рекламите. Рекламата довежда хората, а сайтът ги превръща в поръчки.",
-      },
-      cases: {
-        title: "Числа от рекламния акаунт",
-        text: "Истински клиенти и какво им донесоха рекламите. Всеки кейс показва екрана от Ads Manager.",
-      },
+      ai: { title: "Без снимачен ден", text: "Рекламни видеа, направени с AI, без камера и екип." },
+      real: { title: "Хора пред камерата", text: "Собственици и креатори говорят по наш сценарий." },
+      sites: { title: "Къде водят рекламите", text: "Онлайн магазини и страници за заявки, които правим." },
+      cases: { title: "Числа от Ads Manager", text: "Истински клиенти и какво им донесоха рекламите." },
     },
     open: "Виж казуса",
     tabsAria: "Работа по вид",
