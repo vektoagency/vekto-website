@@ -24,6 +24,45 @@ const EMAIL = "vektoagency@gmail.com";
 // Our own ad, filmed for real: the whiteboard clip on how we test ads.
 const FACE = (bunnyData.clips as Clip[]).find((c) => c.id === "real-vekto-02");
 
+// Pictures on the four "what we do" cards, in the same order as UI.what.
+// The two video cards show three stills from portfolio clips; the ads card
+// shows the top of the TimberHome Ads Manager screen (already public on its
+// case page); the websites card shows the MEN'S CARE store.
+const thumb = (id: string) => (bunnyData.clips as Clip[]).find((c) => c.id === id)?.thumbnail;
+type WhatMedia = { strip: string[] } | { ads: string } | { site: string };
+const WHAT_MEDIA: WhatMedia[] = [
+  { strip: ["parfen-script-7-uk", "a57d4f6d-f0a3-426a-884f-3d4f63ec24b9", "codefashion-1"].map(thumb).filter((x): x is string => !!x) },
+  { strip: ["real-raboti-01", "real-avtosinhron-05", "real-menscare-12"].map(thumb).filter((x): x is string => !!x) },
+  { ads: "/images/cases/stats-timberhome-2026-12.webp" },
+  { site: "/images/sites/menscare-v2.webp" },
+];
+
+function WhatPicture({ media }: { media: WhatMedia }) {
+  const zoom = "transition-transform duration-500 group-hover:scale-[1.04]";
+  if ("strip" in media)
+    return (
+      <div className="absolute inset-0 grid grid-cols-3 gap-[2px] bg-[#0d0d0d]">
+        {media.strip.map((src) => (
+          <div key={src} className="relative overflow-hidden">
+            <Image src={src} alt="" fill sizes="(min-width: 1024px) 96px, (min-width: 640px) 110px, 34vw" className={`object-cover ${zoom}`} />
+          </div>
+        ))}
+      </div>
+    );
+  if ("ads" in media)
+    // The Results / Cost per result / Amount spent / CPM block of the
+    // 1945x1296 screenshot: x 40–1010, y 225–831 (a 16:10 window).
+    return (
+      <div
+        role="img"
+        aria-label="Ads Manager"
+        className={`absolute inset-0 bg-white ${zoom}`}
+        style={{ backgroundImage: `url(${media.ads})`, backgroundSize: "200.52% auto", backgroundPosition: "4.1% 32.61%", backgroundRepeat: "no-repeat" }}
+      />
+    );
+  return <Image src={media.site} alt="" fill sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw" className={`object-cover object-[10%_0%] ${zoom}`} />;
+}
+
 const UI = {
   bg: {
     eyebrow: "Кои сме ние",
@@ -39,10 +78,10 @@ const UI = {
     play: "Пусни видеото",
     whatEyebrow: "01 · Какво правим",
     what: [
-      { title: "AI видеа", text: "Рекламни видеа без снимачен ден: продукт, локация, говорител.", link: "Виж AI видеата", href: "/portfolio#ai" },
-      { title: "Заснети видеа", text: "Хора пред камера: креатори, говорители, собственици. Сценария пишем ние.", link: "Виж заснетите", href: "/portfolio#real" },
-      { title: "Meta реклами", text: "Пускаме видеата, тестваме ги едно срещу друго и оставяме тези, които носят заявки и продажби.", link: "Виж резултати", href: "/portfolio#cases" },
-      { title: "Сайтове и форми", text: "Лендинги, онлайн магазини и форми за заявки, към които водят рекламите.", link: "Виж сайтовете", href: "/portfolio#sites" },
+      { title: "AI видеа", text: "Рекламни видеа, направени с AI, без снимачен ден.", link: "Виж AI видеата", href: "/portfolio#ai" },
+      { title: "Заснети видеа", text: "Криейтъри, инфлуенсъри, актьори и модели, заснети по наш сценарий.", link: "Виж заснетите", href: "/portfolio#real" },
+      { title: "Meta реклами", text: "Пускаме видеата, тестваме ги и оставяме тези, които носят заявки и продажби.", link: "Виж резултати", href: "/portfolio#cases" },
+      { title: "Сайтове и форми", text: "Онлайн магазини и страници за заявки, към които водят рекламите.", link: "Виж сайтовете", href: "/portfolio#sites" },
     ],
     howEyebrow: "02 · Как работим",
     how: [
@@ -75,10 +114,10 @@ const UI = {
     play: "Play the video",
     whatEyebrow: "01 · What we do",
     what: [
-      { title: "AI videos", text: "Ad videos without a shoot day: product, location, spokesperson.", link: "See the AI videos", href: "/portfolio#ai" },
-      { title: "Filmed videos", text: "People on camera: creators, presenters, owners. We write the script.", link: "See the filmed ones", href: "/portfolio#real" },
-      { title: "Meta ads", text: "We run the videos, test them against each other and keep the ones that bring leads and sales.", link: "See results", href: "/portfolio#cases" },
-      { title: "Websites and forms", text: "Landing pages, online stores and lead forms the ads point to.", link: "See the websites", href: "/portfolio#sites" },
+      { title: "AI videos", text: "Ad videos made with AI, without a shoot day.", link: "See the AI videos", href: "/portfolio#ai" },
+      { title: "Filmed videos", text: "Creators, influencers, actors and models, filmed to our script.", link: "See the filmed ones", href: "/portfolio#real" },
+      { title: "Meta ads", text: "We run the videos, test them and keep the ones that bring leads and sales.", link: "See results", href: "/portfolio#cases" },
+      { title: "Websites and forms", text: "Online stores and lead pages the ads send people to.", link: "See the websites", href: "/portfolio#sites" },
     ],
     howEyebrow: "02 · How we work",
     how: [
@@ -111,10 +150,10 @@ const UI = {
     play: "Video abspielen",
     whatEyebrow: "01 · Was wir machen",
     what: [
-      { title: "AI-Videos", text: "Werbevideos ohne Drehtag: Produkt, Location, Sprecher.", link: "AI-Videos ansehen", href: "/portfolio#ai" },
-      { title: "Gedrehte Videos", text: "Menschen vor der Kamera: Creator, Sprecher, Inhaber. Das Skript schreiben wir.", link: "Gedrehte ansehen", href: "/portfolio#real" },
-      { title: "Meta-Anzeigen", text: "Wir schalten die Videos, testen sie gegeneinander und behalten die, die Anfragen und Verkäufe bringen.", link: "Ergebnisse ansehen", href: "/portfolio#cases" },
-      { title: "Websites und Formulare", text: "Landingpages, Onlineshops und Anfrageformulare, auf die die Anzeigen führen.", link: "Websites ansehen", href: "/portfolio#sites" },
+      { title: "AI-Videos", text: "Werbevideos mit AI gemacht, ohne Drehtag.", link: "AI-Videos ansehen", href: "/portfolio#ai" },
+      { title: "Gedrehte Videos", text: "Creator, Influencer, Schauspieler und Models nach unserem Skript.", link: "Gedrehte ansehen", href: "/portfolio#real" },
+      { title: "Meta-Anzeigen", text: "Wir schalten die Videos, testen sie und behalten die, die Anfragen und Verkäufe bringen.", link: "Ergebnisse ansehen", href: "/portfolio#cases" },
+      { title: "Websites und Formulare", text: "Onlineshops und Anfrageseiten, auf die die Anzeigen führen.", link: "Websites ansehen", href: "/portfolio#sites" },
     ],
     howEyebrow: "02 · Wie wir arbeiten",
     how: [
@@ -232,15 +271,20 @@ export default function AboutClient() {
               <Link
                 key={w.title}
                 href={w.href}
-                className="group flex flex-col min-w-0 border-2 border-[#f4f4f4]/25 bg-[#0d0d0d] p-6 transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                className="group flex flex-col min-w-0 border-2 border-[#f4f4f4]/25 bg-[#0d0d0d] overflow-hidden transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
                 style={{ boxShadow: "6px 6px 0 0 #2a2a2a" }}
               >
-                <span className="font-mono text-[11px] font-bold tabular-nums text-[#f4f4f4]/45 mb-5">{String(i + 1).padStart(2, "0")}</span>
-                <h2 className="font-black uppercase text-[22px] md:text-[24px] leading-[1.05] tracking-[-0.01em] mb-3 text-balance">{w.title}</h2>
-                <p className="text-[15px] leading-relaxed text-[#bdbdbd] mb-6">{w.text}</p>
-                <span className="mt-auto font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#f4f4f4]/60 group-hover:text-white transition-colors">
-                  {w.link} →
-                </span>
+                <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-[#f4f4f4]/20 bg-black">
+                  {WHAT_MEDIA[i] && <WhatPicture media={WHAT_MEDIA[i]} />}
+                </div>
+                <div className="flex flex-col flex-1 p-6">
+                  <span className="font-mono text-[11px] font-bold tabular-nums text-[#f4f4f4]/45 mb-3">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="font-black uppercase text-[22px] md:text-[24px] leading-[1.05] tracking-[-0.01em] mb-3 text-balance">{w.title}</h2>
+                  <p className="text-[15px] leading-relaxed text-[#bdbdbd] mb-6">{w.text}</p>
+                  <span className="mt-auto font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#f4f4f4]/60 group-hover:text-white transition-colors">
+                    {w.link} →
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
