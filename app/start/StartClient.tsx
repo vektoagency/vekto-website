@@ -9,6 +9,8 @@ import { submitStartLead } from "../actions/start-lead";
 import { trackEvent } from "../components/MetaPixel";
 import { useLang } from "../i18n/LangProvider";
 import SiteHeader from "../components/SiteHeader";
+import { getNiche } from "./niches";
+import NicheProof from "./NicheProof";
 
 // Lazy-load the below-fold sections (How it works · Stats · Compare ·
 // FAQ · Final CTA) — keeps the initial JS bundle for hero+form lean
@@ -62,7 +64,10 @@ const SOCIAL_PROOF_LOGOS = [
   { name: "CODEFASHION", logo: "/images/roster-web/logo-codefashion.webp", invert: true },
 ];
 
-export default function StartClient() {
+// `niche` set = /start/<niche>: the headline repeats one ad's hook and a
+// proof plate sits under it (see niches.ts). The form is the same.
+export default function StartClient({ niche }: { niche?: string }) {
+  const nc = niche ? getNiche(niche) : undefined;
   // Language lives in the global LangProvider (vekto-lang cookie) so the
   // shared SiteHeader toggle switches this page's copy too.
   const { lang } = useLang();
@@ -171,7 +176,7 @@ export default function StartClient() {
       contentTypeLabel: "",
       budget: "",
       budgetLabel: "",
-      message: "",
+      message: nc ? `Page: /start/${nc.slug}` : "",
       eventId,
       utmSource: utm.source,
       utmMedium: utm.medium,
@@ -184,7 +189,7 @@ export default function StartClient() {
     if (res.success) {
       trackEvent(
         "Lead",
-        { content_name: "start" },
+        { content_name: nc ? `start-${nc.slug}` : "start" },
         { eventID: eventId }
       );
       setDone(true);
@@ -287,10 +292,10 @@ export default function StartClient() {
               <div className="relative max-w-6xl mx-auto px-5 md:px-8 pt-8 md:pt-16 pb-12 md:pb-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
                 <div className="min-w-0 animate-[startFade_0.5s_ease-out_both]">
                   <p
-                    className="hidden md:block font-bold uppercase tracking-[0.35em] opacity-55 text-xs mb-6"
+                    className={`${nc ? "block mb-4" : "hidden md:block mb-6"} md:mb-6 font-bold uppercase tracking-[0.35em] opacity-55 text-xs`}
                     style={{ fontFamily: "var(--brutal-pixel)" }}
                   >
-                    {t.meta.stageEyebrow}
+                    {nc ? nc.eyebrow[lang] : t.meta.stageEyebrow}
                   </p>
                   <h1
                     className="font-black uppercase tracking-[-0.03em] text-balance"
@@ -302,24 +307,44 @@ export default function StartClient() {
                     >
                       {t.meta.h1Top}
                     </span>
-                    <span
-                      className="block leading-[0.98]"
-                      style={{ fontSize: "calc(clamp(40px, 4.4vw, 66px) * var(--bgk, 1))" }}
-                    >
-                      {t.meta.h1Pre}{" "}
+                    {nc ? (
                       <span
-                        className="italic pr-[0.08em]"
-                        style={{
-                          background: SILVER_H,
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
-                          backgroundClip: "text",
-                        }}
+                        className="block leading-[1.02]"
+                        style={{ fontSize: "calc(clamp(20px, min(6.1vw, 1.5vw + 20px), 44px) * var(--bgk, 1))" }}
                       >
-                        {t.meta.h1Hl}
-                      </span>{" "}
-                      {t.meta.h1Post}
-                    </span>
+                        <span className="block">{nc.h1[0][lang]}</span>
+                        <span
+                          className="block italic pr-[0.08em]"
+                          style={{
+                            background: SILVER_H,
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            backgroundClip: "text",
+                          }}
+                        >
+                          {nc.h1[1][lang]}
+                        </span>
+                      </span>
+                    ) : (
+                      <span
+                        className="block leading-[0.98]"
+                        style={{ fontSize: "calc(clamp(40px, 4.4vw, 66px) * var(--bgk, 1))" }}
+                      >
+                        {t.meta.h1Pre}{" "}
+                        <span
+                          className="italic pr-[0.08em]"
+                          style={{
+                            background: SILVER_H,
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            backgroundClip: "text",
+                          }}
+                        >
+                          {t.meta.h1Hl}
+                        </span>{" "}
+                        {t.meta.h1Post}
+                      </span>
+                    )}
                   </h1>
 
                   {/* What happens after Send, in order: the only extra
@@ -327,7 +352,9 @@ export default function StartClient() {
                   {/* Three steps as one plate: equal columns, label held to two
                       lines, note pinned to the bottom so the three baselines
                       line up whatever the label length. */}
-                  <ol className="mt-7 md:mt-10 grid grid-cols-3 border border-[#f4f4f4]/20" style={{ background: "rgba(13,13,13,0.55)" }}>
+                  {nc && <NicheProof niche={nc} lang={lang} />}
+
+                  <ol className={`${nc ? "mt-4 md:mt-5" : "mt-7 md:mt-10"} grid grid-cols-3 border border-[#f4f4f4]/20`} style={{ background: "rgba(13,13,13,0.55)" }}>
                     {t.meta.steps.map((st, i) => (
                       <li
                         key={st.n}
@@ -349,7 +376,7 @@ export default function StartClient() {
                   {/* The brands, on the first screen too (Yavor, 17.10): a
                       compact strip right under the three steps, before the
                       form on phones. The full band below the hero stays. */}
-                  <div className="lg:hidden mt-6 border-t border-[#f4f4f4]/15 pt-4">
+                  <div className={`${nc ? "hidden" : "lg:hidden"} mt-6 border-t border-[#f4f4f4]/15 pt-4`}>
                     <p
                       className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.22em] opacity-50 mb-3"
                       style={{ fontFamily: "var(--brutal-pixel)" }}
