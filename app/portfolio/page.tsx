@@ -23,8 +23,10 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <SiteHeader />
-      <main className="min-h-screen pt-20 bg-[#080808]">
+      {/* Solid from the top: the sticky work bar sits right under the
+          header, so there is no hero for a see-through bar to show. */}
+      <SiteHeader solid />
+      <main className="min-h-screen bg-[#080808]">
         <PortfolioClient />
       </main>
       <Footer />

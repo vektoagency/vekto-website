@@ -108,8 +108,10 @@ export default function Footer() {
 
   const colLabel =
     "text-[11px] font-bold uppercase tracking-[0.3em] opacity-45 mb-5";
+  // py-2 on phones: a 20 px line is too small a thumb target; the list gap
+  // shrinks to match, so the rhythm only opens up a little.
   const linkClass =
-    "inline-block text-[13px] md:text-[14px] font-bold uppercase tracking-[0.06em] opacity-70 hover:opacity-100 transition-opacity";
+    "inline-block py-2 md:py-0 text-[13px] md:text-[14px] font-bold uppercase tracking-[0.06em] opacity-70 hover:opacity-100 transition-opacity";
 
   return (
     <footer
@@ -166,7 +168,7 @@ export default function Footer() {
             <h4 className={colLabel} style={{ fontFamily: PIXEL_STACK }}>
               {t.explore}
             </h4>
-            <ul className="flex flex-col gap-3 list-none m-0 p-0">
+            <ul className="flex flex-col gap-1 md:gap-3 list-none m-0 p-0">
               {t.exploreLinks.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={linkClass}>
@@ -182,7 +184,7 @@ export default function Footer() {
             <h4 className={colLabel} style={{ fontFamily: PIXEL_STACK }}>
               {t.contactH}
             </h4>
-            <ul className="flex flex-col gap-3 list-none m-0 p-0 mb-6">
+            <ul className="flex flex-col gap-1 md:gap-3 list-none m-0 p-0 mb-6">
               <li>
                 <a href={`mailto:${EMAIL}`} className={`${linkClass} normal-case tracking-normal`}>
                   {EMAIL}
@@ -230,10 +232,10 @@ export default function Footer() {
             © {year} VEKTO. {t.rights}
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/privacy" className="hover:opacity-100 transition-opacity">
+            <Link href="/privacy" className="py-2 sm:py-0 hover:opacity-100 transition-opacity">
               {t.privacy}
             </Link>
-            <Link href="/terms" className="hover:opacity-100 transition-opacity">
+            <Link href="/terms" className="py-2 sm:py-0 hover:opacity-100 transition-opacity">
               {t.terms}
             </Link>
             <span>vektoagency.com</span>

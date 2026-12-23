@@ -60,15 +60,15 @@ const clips = (bunnyData.clips as Clip[]).filter((c) => !c.excludeFromPortfolio 
 // Labels for the work tabs and the clip grid, per language.
 const WORK_COPY: Record<
   Lang,
-  { tabs: Record<WorkTabId, string>; open: string; tabsAria: string; soon: string; bgWork: string; bgWorkAria: string; close: string; closeAria: string }
+  { tabs: Record<WorkTabId, string>; open: string; tabsAria: string; soon: string; bgWork: string; enWork: string; close: string; closeAria: string }
 > = {
   en: {
     tabs: { ai: "AI videos", real: "Real videos", sites: "Websites", cases: "Case studies" },
     open: "Read the case",
     tabsAria: "Work by type",
     soon: "Coming soon.",
-    bgWork: "Bulgarian-language work",
-    bgWorkAria: "Bulgarian-language work",
+    bgWork: "Videos in Bulgarian",
+    enWork: "Videos in English",
     close: "× close",
     closeAria: "Close preview",
   },
@@ -78,7 +78,7 @@ const WORK_COPY: Record<
     tabsAria: "Arbeiten nach Typ",
     soon: "Demnächst.",
     bgWork: "Videos auf Bulgarisch",
-    bgWorkAria: "Videos auf Bulgarisch",
+    enWork: "Videos auf Englisch",
     close: "× schließen",
     closeAria: "Vorschau schließen",
   },
@@ -88,15 +88,15 @@ const WORK_COPY: Record<
     tabsAria: "Работа по вид",
     soon: "Очаквайте скоро.",
     bgWork: "Видеа на български",
-    bgWorkAria: "Видеа на български",
+    enWork: "Видеа на английски",
     close: "× затвори",
     closeAria: "Затвори прегледа",
   },
 };
 
-// The work in two runs: English first, then a labelled rule, then the
-// Bulgarian cuts. The site is English, so the English work leads; the
-// Bulgarian work stays visible below the line instead of being hidden.
+// The work in two runs, each under its own labelled rule: English first,
+// then the Bulgarian cuts. The site is English, so the English work leads;
+// the Bulgarian work stays visible below its line instead of being hidden.
 export function ClipSections({
   clips,
   onExpand,
@@ -134,18 +134,31 @@ export function ClipSections({
         ))}
       </div>
     );
+  // The first rule sits at the top of the run; a second one gets air above.
+  const rule = (label: string, count: number, first: boolean) => (
+    <div
+      className={`flex items-center gap-4 md:gap-6 ${first ? "mb-6 md:mb-8" : "mt-12 md:mt-16 mb-6 md:mb-8"}`}
+      role="separator"
+      aria-label={label}
+    >
+      <span aria-hidden className="h-px flex-1" style={{ background: "rgba(244,244,244,0.3)" }} />
+      <span className="shrink-0 font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.3em] text-[#f4f4f4]/70">
+        {label} · {count}
+      </span>
+      <span aria-hidden className="h-px flex-1" style={{ background: "rgba(244,244,244,0.3)" }} />
+    </div>
+  );
   return (
     <>
-      {run(en, 0)}
+      {en.length > 0 && (
+        <>
+          {rule(w.enWork, en.length, true)}
+          {run(en, 0)}
+        </>
+      )}
       {bg.length > 0 && (
         <>
-          <div className="flex items-center gap-4 md:gap-6 my-10 md:my-14" role="separator" aria-label={w.bgWorkAria}>
-            <span aria-hidden className="h-px flex-1" style={{ background: "rgba(244,244,244,0.3)" }} />
-            <span className="shrink-0 font-mono text-[10px] md:text-[11px] font-bold uppercase tracking-[0.3em] text-[#f4f4f4]/70">
-              {w.bgWork} · {bg.length}
-            </span>
-            <span aria-hidden className="h-px flex-1" style={{ background: "rgba(244,244,244,0.3)" }} />
-          </div>
+          {rule(w.bgWork, bg.length, en.length === 0)}
           {run(bg, en.length)}
         </>
       )}
@@ -164,7 +177,7 @@ const SITES: { name: string; type: string; img: string; href?: string; tags: str
   {
     name: "MEN'S CARE",
     type: "Shopify store",
-    img: "/images/sites/menscare.webp",
+    img: "/images/sites/menscare-v2.webp",
     href: "https://menscarebulgaria.com/",
     tags: ["Shopify", "E-commerce", "Quiz", "Blog"],
   },

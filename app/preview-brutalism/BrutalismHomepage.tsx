@@ -618,15 +618,29 @@ export default function BrutalismHomepage() {
   const closeBook = useCallback(() => setBookOpen(false), []);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Transparent header only makes sense over the hero — once the visitor
-  // scrolls, it solidifies to jet with a hairline so it stops fighting
-  // whatever stage is underneath.
-  const [headerSolid, setHeaderSolid] = useState(false);
+  // Transparent header only makes sense over the hero — as the visitor
+  // scrolls, it fills to jet with a hairline so it stops fighting whatever
+  // stage is underneath. The fill follows the scroll (--hdr 0 → 1 over the
+  // first 64 px), not a timer: the old 300 ms fade lagged the page and
+  // showed a blurred, see-through bar for its first half-second. Same
+  // mechanism as SiteHeader.
+  const headerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const onScroll = () => setHeaderSolid(window.scrollY > 40);
-    onScroll();
+    let frame = 0;
+    const apply = () => {
+      frame = 0;
+      const p = Math.min(Math.max(window.scrollY / 64, 0), 1);
+      headerRef.current?.style.setProperty("--hdr", p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    apply();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -714,11 +728,13 @@ export default function BrutalismHomepage() {
           the left, nav + language + CTA grouped right. Transparent over
           the hero, solid jet with a hairline once scrolled. */}
       <div
-        className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+        ref={headerRef}
+        className="fixed inset-x-0 top-0 z-50"
         style={{
-          background: headerSolid ? "rgba(13,13,13,0.94)" : "transparent",
-          borderBottom: headerSolid ? "1px solid rgba(244,244,244,0.18)" : "1px solid transparent",
-          backdropFilter: headerSolid ? "blur(8px)" : undefined,
+          background: "rgba(13,13,13,calc(0.94 * var(--hdr, 0)))",
+          borderBottom: "1px solid rgba(244,244,244,calc(0.18 * var(--hdr, 0)))",
+          backdropFilter: "blur(calc(8px * var(--hdr, 0)))",
+          WebkitBackdropFilter: "blur(calc(8px * var(--hdr, 0)))",
         }}
       >
         <div className="px-4 md:px-6 py-3 md:py-4 flex items-center gap-x-5 md:gap-x-7">

@@ -13,7 +13,7 @@
 // for server-rendered ones.
 // ============================================================================
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { IBM_Plex_Mono, Space_Grotesk, Onest } from "next/font/google";
 import { useLang } from "../i18n/LangProvider";
@@ -61,17 +61,35 @@ export default function SiteHeader({
 }) {
   const { fullLang: lang } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
-  const headerSolid = solid || scrolled;
-
+  // The bar fills in with the scroll itself, not on a timer: --hdr runs
+  // 0 → 1 over the first FILL_PX of scroll and drives the fill, the hairline
+  // and the blur together. The old 300 ms fade lagged behind the page, so
+  // for its first half-second content slid under a bar that was already
+  // blurred but still see-through. Written straight to the element, once
+  // per frame, so scrolling never re-renders the header.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    if (solid) return;
+    const FILL_PX = 64;
+    let frame = 0;
+    const apply = () => {
+      frame = 0;
+      const p = Math.min(Math.max(window.scrollY / FILL_PX, 0), 1);
+      barRef.current?.style.setProperty("--hdr", p.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(apply);
+    };
+    apply();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [solid]);
+  const fill = `var(--hdr, ${solid ? 1 : 0})`;
 
   // The portfolio zoom overlay dims the page behind a semi-transparent
   // backdrop; the header would bleed through and fight its sticky bar, so
@@ -119,16 +137,15 @@ export default function SiteHeader({
   return (
     <>
       <div
+        ref={barRef}
         className={`fixed inset-x-0 top-0 z-50 ${fontClasses}`}
         style={{
-          background: headerSolid ? "rgba(13,13,13,0.94)" : "transparent",
-          borderBottom: headerSolid
-            ? "1px solid rgba(244,244,244,0.18)"
-            : "1px solid transparent",
-          backdropFilter: headerSolid ? "blur(8px)" : undefined,
+          background: `rgba(13,13,13,calc(0.94 * ${fill}))`,
+          borderBottom: `1px solid rgba(244,244,244,calc(0.18 * ${fill}))`,
+          backdropFilter: `blur(calc(8px * ${fill}))`,
+          WebkitBackdropFilter: `blur(calc(8px * ${fill}))`,
           transform: hidden ? "translateY(-110%)" : "none",
-          transition:
-            "background-color 300ms ease, border-color 300ms ease, transform 300ms ease",
+          transition: "transform 300ms ease",
           fontFamily: DISPLAY_STACK,
         }}
       >

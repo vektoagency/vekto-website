@@ -128,7 +128,7 @@ export default async function MensCarePage() {
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
           {t.stats.map((s) => (
             <div key={s.label} className="text-center">
-              <div className="text-4xl md:text-5xl font-bold text-[#f4f4f4] mb-2">{s.value}</div>
+              <div className="text-[clamp(22px,6.8vw,36px)] md:text-5xl font-bold text-[#f4f4f4] mb-2">{s.value}</div>
               <div className="text-sm text-[#a0a0a0]">{s.label}</div>
             </div>
           ))}

@@ -1118,7 +1118,8 @@
       "href": null,
       "featured": false,
       "language": "bg",
-      "kind": "real"
+      "kind": "real",
+      "archived": true
     },
     {
       "id": "real-menscare-03",
@@ -1138,7 +1139,8 @@
       "href": null,
       "featured": false,
       "language": "bg",
-      "kind": "real"
+      "kind": "real",
+      "archived": true
     },
     {
       "id": "real-ritello-01",

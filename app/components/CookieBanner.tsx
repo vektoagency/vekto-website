@@ -111,14 +111,14 @@ export default function CookieBanner() {
         <div className="flex items-center justify-end gap-2 shrink-0">
           <button
             onClick={() => handle("rejected")}
-            className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.12em] text-[#666] hover:text-[#aaa] transition-colors px-2 py-1"
+            className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8a8a8a] hover:text-[#bbb] transition-colors px-3 min-h-[36px] sm:min-h-0 sm:px-2 sm:py-1"
             aria-label={t.reject}
           >
             {t.reject}
           </button>
           <button
             onClick={() => handle("accepted")}
-            className="bg-[#f4f4f4] text-black font-semibold text-[10px] md:text-[11px] uppercase tracking-[0.1em] px-3.5 py-1.5 rounded-md hover:bg-[#ffffff] transition-colors whitespace-nowrap"
+            className="bg-[#f4f4f4] text-black font-semibold text-[10px] md:text-[11px] uppercase tracking-[0.1em] px-4 min-h-[36px] sm:min-h-0 sm:px-3.5 sm:py-1.5 rounded-md hover:bg-[#ffffff] transition-colors whitespace-nowrap"
           >
             {t.accept}
           </button>

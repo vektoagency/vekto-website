@@ -63,7 +63,7 @@ export default function CaseClient({ slug }: { slug: string }) {
       {/* Hero */}
       <section className="ground-ink px-5 md:px-6 pt-28 md:pt-36 pb-14 md:pb-20">
         <div className="max-w-6xl mx-auto">
-          <Link href="/portfolio#cases" className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[#f4f4f4]/60 hover:text-white transition-colors mb-10">
+          <Link href="/portfolio#cases" className="inline-flex items-center gap-2 py-2.5 -mt-2.5 mb-[30px] font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[#f4f4f4]/60 hover:text-white transition-colors">
             <span aria-hidden>←</span> {t.back}
           </Link>
           {/* eslint-disable-next-line @next/next/no-img-element */}
