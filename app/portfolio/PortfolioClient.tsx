@@ -57,13 +57,43 @@ export type Clip = {
 
 const clips = (bunnyData.clips as Clip[]).filter((c) => !c.excludeFromPortfolio && !c.archived);
 
-// Labels for the work tabs and the clip grid, per language.
+// Labels for the work tabs and the clip grid, per language. `intro` is the
+// short title + line shown above each tab's work, saying what it presents.
+type TabIntro = { title: string; text: string };
 const WORK_COPY: Record<
   Lang,
-  { tabs: Record<WorkTabId, string>; open: string; tabsAria: string; soon: string; bgWork: string; enWork: string; close: string; closeAria: string }
+  {
+    tabs: Record<WorkTabId, string>;
+    intro: Record<WorkTabId, TabIntro>;
+    open: string;
+    tabsAria: string;
+    soon: string;
+    bgWork: string;
+    enWork: string;
+    close: string;
+    closeAria: string;
+  }
 > = {
   en: {
     tabs: { ai: "AI videos", real: "Real videos", sites: "Websites", cases: "Case studies" },
+    intro: {
+      ai: {
+        title: "Ads without a shoot day",
+        text: "The product, the place and the presenter are made with AI, so we can try many versions of one ad without a camera or a crew.",
+      },
+      real: {
+        title: "People on camera",
+        text: "Real people, filmed with a camera: owners, creators, presenters. We write the script.",
+      },
+      sites: {
+        title: "Where the ads lead",
+        text: "Online stores and lead pages the ads send people to. The ad brings the visitor, the site turns them into an order.",
+      },
+      cases: {
+        title: "Numbers from the ad account",
+        text: "Real clients and what their ads brought in. Every case shows the Ads Manager screen.",
+      },
+    },
     open: "Read the case",
     tabsAria: "Work by type",
     soon: "Coming soon.",
@@ -74,6 +104,24 @@ const WORK_COPY: Record<
   },
   de: {
     tabs: { ai: "AI-Videos", real: "Echte Videos", sites: "Websites", cases: "Case Studies" },
+    intro: {
+      ai: {
+        title: "Werbung ohne Drehtag",
+        text: "Produkt, Ort und Sprecher entstehen mit AI. So testen wir viele Versionen einer Anzeige ohne Kamera und Team.",
+      },
+      real: {
+        title: "Menschen vor der Kamera",
+        text: "Echte Menschen, mit der Kamera gedreht: Inhaber, Creator, Sprecher. Das Skript schreiben wir.",
+      },
+      sites: {
+        title: "Wohin die Anzeigen führen",
+        text: "Onlineshops und Anfrageseiten, auf die die Anzeigen führen. Die Anzeige bringt die Besucher, die Seite macht daraus Bestellungen.",
+      },
+      cases: {
+        title: "Zahlen aus dem Werbekonto",
+        text: "Echte Kunden und was ihre Anzeigen gebracht haben. Jeder Fall zeigt den Screen aus dem Ads Manager.",
+      },
+    },
     open: "Zur Case Study",
     tabsAria: "Arbeiten nach Typ",
     soon: "Demnächst.",
@@ -84,6 +132,24 @@ const WORK_COPY: Record<
   },
   bg: {
     tabs: { ai: "AI видеа", real: "Реални видеа", sites: "Сайтове", cases: "Резултати" },
+    intro: {
+      ai: {
+        title: "Реклами без снимачен ден",
+        text: "Продуктът, мястото и говорителят са направени с AI. Така пробваме много версии на една реклама без камера и екип.",
+      },
+      real: {
+        title: "Хора пред камерата",
+        text: "Истински хора, заснети с камера: собственици, креатори, говорители. Сценария пишем ние.",
+      },
+      sites: {
+        title: "Къде водят рекламите",
+        text: "Онлайн магазини и страници за заявки, към които водят рекламите. Рекламата довежда хората, а сайтът ги превръща в поръчки.",
+      },
+      cases: {
+        title: "Числа от рекламния акаунт",
+        text: "Истински клиенти и какво им донесоха рекламите. Всеки кейс показва екрана от Ads Manager.",
+      },
+    },
     open: "Виж казуса",
     tabsAria: "Работа по вид",
     soon: "Очаквайте скоро.",
@@ -226,7 +292,7 @@ function WorkTabs({ clips, onExpand }: { clips: Clip[]; onExpand: (c: Clip) => v
       <div
         role="tablist"
         aria-label={w.tabsAria}
-        className="flex gap-2 md:gap-3 overflow-x-auto pb-2 -mx-6 px-6 md:mx-0 md:px-0 mb-8 md:mb-10 [scrollbar-width:none]"
+        className="flex gap-2 md:gap-3 overflow-x-auto pb-2 -mx-6 px-6 md:mx-0 md:px-0 mb-6 md:mb-8 [scrollbar-width:none]"
       >
         {tabs.map((tb) => {
           const active = tb.id === tab;
@@ -256,6 +322,15 @@ function WorkTabs({ clips, onExpand }: { clips: Clip[]; onExpand: (c: Clip) => v
       </div>
 
       <div id="work-panel" role="tabpanel" aria-labelledby={`work-tab-${tab}`}>
+        <div className="mb-8 md:mb-10 max-w-[680px]">
+          <h2 className="font-black uppercase text-[22px] md:text-[30px] leading-[1.05] tracking-[-0.01em] text-[#f4f4f4] text-balance">
+            {w.intro[tab].title}
+          </h2>
+          <p className="mt-2.5 md:mt-3 text-[14px] md:text-[16px] leading-relaxed text-[#f4f4f4]/70 max-w-[60ch] text-pretty">
+            {w.intro[tab].text}
+          </p>
+        </div>
+
         {(tab === "ai" || tab === "real") && (tab === "real" ? real : ai).length > 0 && (
           <ClipSections clips={tab === "real" ? real : ai} onExpand={onExpand} />
         )}
