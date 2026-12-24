@@ -66,9 +66,9 @@ function WhatPicture({ media }: { media: WhatMedia }) {
 const UI = {
   bg: {
     eyebrow: "Кои сме ние",
-    h1: "Видео, реклами и сайтове.",
-    h1b: "От един екип.",
-    sub: "VEKTO е маркетинг агенция от България. Правим рекламни видеа с AI и с хора пред камера, пускаме ги в Meta и правим страниците, към които водят. Досега сме работили с над 100 бизнеса в България и САЩ.",
+    h1: "Видео реклами.",
+    h1b: "От идея до заявка.",
+    sub: "Маркетинг агенция от България. Видеа, реклами в Meta и страниците, към които водят, от един екип.",
     stats: [
       { num: "100+", label: "бизнеса" },
       { num: "300+", label: "видеа на месец" },
@@ -102,9 +102,9 @@ const UI = {
   },
   en: {
     eyebrow: "About us",
-    h1: "Video, ads and websites.",
-    h1b: "From one team.",
-    sub: "VEKTO is a marketing agency from Bulgaria. We make ad videos, with AI and with real people on camera, run them on Meta and build the pages they lead to. So far we have worked with more than 100 businesses in Bulgaria and the US.",
+    h1: "Video ads.",
+    h1b: "From idea to lead.",
+    sub: "A marketing agency from Bulgaria. Videos, Meta ads and the pages they lead to, from one team.",
     stats: [
       { num: "100+", label: "businesses" },
       { num: "300+", label: "videos a month" },
@@ -138,9 +138,9 @@ const UI = {
   },
   de: {
     eyebrow: "Über uns",
-    h1: "Video, Anzeigen und Websites.",
-    h1b: "Aus einem Team.",
-    sub: "VEKTO ist eine Marketingagentur aus Bulgarien. Wir produzieren Werbevideos, mit AI und mit echten Menschen vor der Kamera, schalten sie auf Meta und bauen die Seiten, auf die sie führen. Bisher haben wir mit über 100 Unternehmen in Bulgarien und den USA gearbeitet.",
+    h1: "Videoanzeigen.",
+    h1b: "Von Idee zum Lead.",
+    sub: "Eine Marketingagentur aus Bulgarien. Videos, Meta-Anzeigen und die Seiten dahinter, aus einem Team.",
     stats: [
       { num: "100+", label: "Unternehmen" },
       { num: "300+", label: "Videos im Monat" },
@@ -208,11 +208,11 @@ export default function AboutClient() {
   return (
     <main className="text-[#f4f4f4]">
       {/* Hero: who we are, three numbers, our own face on camera */}
-      <section className="ground-ink px-5 md:px-6 pt-28 md:pt-36 pb-14 md:pb-20">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,1fr)_260px] gap-10 md:gap-14 items-end">
+      <section className="ground-ink px-5 md:px-6 pt-[84px] md:pt-36 pb-14 md:pb-20">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,1fr)_260px] gap-10 md:gap-14 items-center">
           <div className="min-w-0">
             <p className={`${label} mb-5`}>{t.eyebrow}</p>
-            <h1 className="font-black uppercase text-[34px] sm:text-[48px] md:text-[64px] leading-[1.02] tracking-[-0.025em] mb-6 text-balance">
+            <h1 className="font-black uppercase text-[clamp(28px,7.8vw,34px)] sm:text-[48px] md:text-[64px] leading-[1.02] tracking-[-0.025em] mb-6 text-balance">
               {t.h1}
               <br />
               <span className="text-[#9a9a9a]">{t.h1b}</span>
